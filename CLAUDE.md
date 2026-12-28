@@ -17,10 +17,13 @@ React 16 + TypeScript 3 + webpack 4 + Emotion 10 + socket.io-client 2. El servid
 Para usar la aplicación, chat-back tiene que estar arrancado: HTTP en el puerto 3000 y sockets en el 8080.
 
 ## Antes de dar una tarea por terminada
-1. Comprobación de tipos sin errores
-2. Lint sin avisos nuevos
-3. `npm run build` sin errores
-4. Si has cambiado el comportamiento visible o la conexión, dime qué probar en el navegador: entrar con dos usuarios en dos pestañas y enviar un mensaje desde cada una es la prueba básica
+1. Comprobación de tipos sin errores. El hook `typecheck-on-stop.mjs` la repite al final de cada turno si hay cambios sin commit en `src/`.
+2. Lint sin avisos nuevos.
+3. `npm run build` sin errores, una sola vez, cuando el código ya está acabado. Con webpack 4 puede necesitar Node 16: si falla con `digital envelope routines::unsupported`, el fallo es de la versión de Node y no del código. No cambies nada para esquivarlo y dime que la build queda sin comprobar.
+4. Lanza el subagente `code-reviewer` (`.claude/agents/code-reviewer.md`) y espera a que termine. Pásale solo el enunciado de la tarea (y el número del issue, si lo hay), sin tu explicación de los cambios. Enséñame sus hallazgos sin aplicarlos: yo decido cuáles se arreglan.
+5. Si has cambiado el comportamiento visible o la conexión, dime qué probar en el navegador: entrar con dos usuarios en dos pestañas y enviar un mensaje desde cada una es la prueba básica.
+
+Si la tarea solo cambia archivos `.md` fuera de `.claude/`, no hace falta ninguno de estos pasos. Si solo cambia archivos de `.claude/`, basta con el 4.
 
 ## Arquitectura (respétala)
 - `src/api/`: modelos, URL, llamadas HTTP y nombres de los eventos de socket.
